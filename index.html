@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>universo dos chinelos</title>
+
+
+<script type="text/javascript" src="http://example.com/js/main.js"></script>
+  
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f0f0f0;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #2209ff;
+    }
+    .product-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      justify-items: center;
+    }
+    .product {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 100%;
+      transition: transform 0.3s ease;
+    }
+    .product:hover {
+      transform: translateY(-10px);
+    }
+    .product img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .product h3 {
+      font-size: 1.2em;
+      margin-bottom: 10px;
+    }
+    .prices span {
+      display: block;
+    }
+    .retail {
+      color: #007BFF;
+    }
+    .wholesale {
+      color: #28a745;
+    }
+    .controls {
+      margin: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      align-items: center;
+    }
+    .controls label {
+      font-size: 0.9em;
+    }
+    .controls select,
+    .controls input {
+      padding: 5px;
+      font-size: 0.9em;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      width: 100%;
+      max-width: 120px;
+      text-align: center;
+    }
+    .product button {
+      background: #007BFF;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+      margin-top: 10px;
+    }
+    .product button:hover {
+      background: #0056b3;
+    }
+    .cart {
+      position: fixed;
+      right: 20px;
+      top: 20px;
+      background: #007BFF;
+      color: white;
+      padding: 15px;
+      border-radius: 50%;
+      font-size: 1.5em;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    .cart-menu {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 320px;
+      height: 100%;
+      background: white;
+      box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
+      padding: 20px;
+      transform: translateX(100%);
+      transition: transform 0.3s ease-in-out;
+      overflow-y: auto;
+    }
+    .cart-menu.open {
+      transform: translateX(0);
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      padding: 10px;
+      background: #f9f9f9;
+      border-radius: 5px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .cart-item img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+    .cart-item input {
+      width: 50px;
+      text-align: center;
+    }
+    .cart-item button {
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .cart-item button:hover {
+      background: #c82333;
+    }
+    .pricing-toggle {
+      margin: 10px 0;
+      text-align: center;
+    }
+    .pricing-toggle button {
+      background: #ffc107;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 0 5px;
+      font-size: 0.9em;
+    }
+    .pricing-toggle button:hover {
+      background: #e0a800;
+    }
+    .cart-footer {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .cart-footer button {
+      background: #28a745;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+    }
+ 
+    
+    .cart-footer button:hover {
+      background: #218838;
+    }
+
+  </style>
+</head>
+<body>
+
+
+
+
+  <header>
+
+    <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrossel Automático</title>
+    <style>
+        * {
+            margin: 5px;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        .carousel-container {
+            width: 100%;
+            max-width: 600px;
+            overflow: hidden;
+            position: relative;
+            margin: auto;
+        }
+        .carousel {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .carousel img {
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+        }
+        @media (max-width: 600px) {
+            .carousel img {
+                max-height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="carousel-container">
+        <div class="carousel">
+            <img src="https://i.im.ge/2025/02/19/HxxJxz.WhatsApp-Image-2025-02-17-at-13-19-46-removebg-preview.png" alt="Imagem 1">
+            <img src="https://i.im.ge/2025/02/19/HxxpQy.WhatsApp-Image-2025-02-17-at-13-19-46-1-removebg-preview.png" alt="Imagem 2">
+            <img src="https://i.im.ge/2025/02/19/Hxxfux.WhatsApp-Image-2025-02-17-at-13-19-46-3-removebg-preview.png" alt="Imagem 4">
+            <img src="https://i.im.ge/2025/02/12/HwlNlW.WhatsApp-Image-2025-02-11-at-12-03-02-1-removebg-preview.png" alt="Imagem 5">
+            <img src="https://i.im.ge/2025/02/12/HwlwVr.WhatsApp-Image-2025-02-11-at-12-03-02-removebg-preview.png" alt="Imagem 6">
+            <img src="https://i.im.ge/2025/02/21/Hcvpkq.WhatsApp-Image-2025-02-21-at-10-33-46-2.png" alt="Imagem 7">
+            <img src="https://i.im.ge/2025/02/21/HcvYPF.WhatsApp-Image-2025-02-21-at-10-33-43.png" alt="Imagem 8">
+            <img src="https://i.im.ge/2025/02/12/HwX6YK.WhatsApp-Image-2025-02-11-at-12-04-01-4.png" alt="Imagem 9">
+            <img src="https://i.im.ge/2025/02/12/HwXwhF.WhatsApp-Image-2025-02-11-at-12-04-02-5.png" alt="Imagem 10">
+        </div>
+    </div>
+    
+    <script>
+        const carousel = document.querySelector(".carousel");
+        let index = 0;
+
+        function moveCarousel() {
+            index++;
+            if (index >= carousel.children.length) {
+                index = 0;
+            }
+            const offset = -index * 100;
+            carousel.style.transform = `translateX(${offset}%)`;
+        }
+        setInterval(moveCarousel, 3000);
+    </script>
+</body>
+</html>
+
+
+
+
+  </header>
+
+
+  <h1>universo dos chinelos </h1>
+  <div class="product-container" id="productList"></div>
+
+  <div class="cart" onclick="toggleCart()">🛒</div>
+
+  <div class="cart-menu" id="cartMenu">
+    <h2>Carrinho</h2>
+    <div id="cart-items"></div>
+    <div id="pricing-toggle" class="pricing-toggle"></div>
+    <p><strong>Total: </strong><span id="total-price">R$ 0,00</span></p>
+    <div class="cart-footer">
+      <button onclick="finalizePurchase()">Finalizar Compra</button>
+      <button onclick="toggleCart()">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    let cart = [];
+    // Variável para definir se o preço de atacado está ativo
+    let useWholesale = false;
+
+    let products = [
+      { 
+        name: "puma branco/preto detalher cinza", 
+        retailPrice: 80, 
+        wholesalePrice: 65, 
+        sizes: ["34", "35", "36","37","38","39"], 
+        image: "https://i.ibb.co/YTJR5rH6/Whats-App-Image-2026-02-15-at-17-24-44-2.jpg" 
+      },
+    
+
+      { 
+        name: "puma preto/branco  ", 
+        retailPrice: 80, 
+        wholesalePrice: 65, 
+        sizes: ["34", "35", "36","37","38","39"], 
+        image: "https://i.ibb.co/nq0CD8vr/Whats-App-Image-2026-02-15-at-17-24-43.jpg" 
+      },
+
+      { 
+        name: "puma off/rose ", 
+        retailPrice: 80, 
+        wholesalePrice: 70, 
+        sizes: ["38", "39", "40","41","42","43"], 
+        image: "https://i.ibb.co/JWVDHg1Y/Whats-App-Image-2026-02-15-at-17-24-44-1.jpg" 
+      },
+
+      { 
+        name: "lacoste branco/off detalher azul  ", 
+        retailPrice: 100, 
+        wholesalePrice: 70, 
+        sizes: ["38", "39", "40","41","42","43"], 
+        image: "https://i.ibb.co/bj543s6J/Whats-App-Image-2026-02-15-at-17-24-44.jpg" 
+      },
+
+      { 
+        name: "lacoste preto masculino  ", 
+        retailPrice: 100, 
+        wholesalePrice: 70, 
+        sizes: ["38", "37", "39","40","42","44"], 
+        image: "https://i.ibb.co/21nB9tMV/Whats-App-Image-2026-02-15-at-17-24-45.jpg" 
+      },
+
+      { 
+        name: "adidas fivela branco/ preto ", 
+        retailPrice: 80, 
+        wholesalePrice: 65, 
+        sizes: ["34", "35", "36","37","38","39"], 
+        image: "https://i.ibb.co/7JSNjn90/Whats-App-Image-2026-02-15-at-17-24-46.jpg" 
+      },
+
+      { 
+        name: "adidas fivela preto/ branco  ", 
+        retailPrice: 80, 
+        wholesalePrice: 65, 
+        sizes: ["34", "35", "36","37","38","39"], 
+        image: "https://i.ibb.co/DPpjDb8p/Whats-App-Image-2026-02-15-at-17-24-47.jpg" 
+      },
+
+      { 
+        name: "adidas fivela rose/branco  ", 
+        retailPrice: 80, 
+        wholesalePrice: 65, 
+        sizes: ["34", "35", "36","37","38","39"], 
+        image: "https://i.ibb.co/XfdCLknm/Whats-App-Image-2026-02-15-at-17-24-48-2.jpg" 
+      },
+
+      { 
+        name: " adidas feminino preto / pink  ", 
+        retailPrice: 80, 
+        wholesalePrice: 65, 
+        sizes: ["34", "35", "36","37","38","39"], 
+        image: "https://i.ibb.co/mV1r1bDT/Whats-App-Image-2026-02-15-at-17-24-48-1.jpg" 
+      },
+
+      { 
+        name: "adidas preto/grafite ", 
+        retailPrice: 80, 
+        wholesalePrice: 65, 
+        sizes: ["34", "35", "36","37","38","39"], 
+        image: "https://i.ibb.co/Q3k72vNR/Whats-App-Image-2026-02-15-at-17-24-48.jpg" 
+      },
+
+    
+      { 
+        name: "adidas feminino branco/prata  ", 
+        retailPrice: 80, 
+        wholesalePrice: 65, 
+        sizes: ["38", "37", "39","40","42","44"], 
+        image: "https://i.ibb.co/93SrK94p/Whats-App-Image-2026-02-15-at-17-24-49-1.jpg" 
+      },
+
+      { 
+        name: "dc shoes marrom/branco  ", 
+        retailPrice: 80, 
+        wholesalePrice: 60, 
+        sizes: ["38", "37", "39","40","42","44"], 
+        image: "https://i.ibb.co/fzS44G8C/Whats-App-Image-2026-02-15-at-17-24-49.jpg" 
+      },
+
+      { 
+        name: "dc shoes preto/branco  ", 
+        retailPrice: 80, 
+        wholesalePrice: 60, 
+        sizes: ["38", "37", "39","40","42","44"], 
+        image: "https://i.ibb.co/vvJt0b4k/Whats-App-Image-2026-02-15-at-17-24-50-1.jpg" 
+      },
+
+
+      { 
+        name: "dc shoes camurça preto   ", 
+        retailPrice: 80, 
+        wholesalePrice: 65, 
+        sizes: ["38", "37", "39","40","42","44"], 
+        image: "https://i.ibb.co/4wJzM1Sf/Whats-App-Image-2026-02-15-at-17-24-50.jpg" 
+      },
+
+      { 
+        name: "adidas campus cinza / branco ", 
+        retailPrice: 80, 
+        wholesalePrice: 65, 
+        sizes: ["38", "37", "39","40","42","44"], 
+        image: "https://i.ibb.co/G4f1bHMN/Whats-App-Image-2026-02-15-at-17-24-54-1.jpg" 
+      },
+
+      { 
+        name: "adidas campus preto/branco ", 
+        retailPrice: 80, 
+        wholesalePrice: 65, 
+        sizes: ["38", "37", "39","40","42","44"], 
+        image: "https://i.ibb.co/R4jQwgbK/Whats-App-Image-2026-02-15-at-17-24-54.jpg" 
+      },
+
+      { 
+        name: "adidas carmuça preto ", 
+        retailPrice: 80, 
+        wholesalePrice: 65, 
+        sizes: ["38", "37", "39","40","42","44"], 
+        image: "https://i.ibb.co/93vwWm9r/Whats-App-Image-2026-02-15-at-17-24-55-3.jpg" 
+      },
+
+
+      { 
+        name: "mizuno preto/azul bb  ", 
+        retailPrice: 80, 
+        wholesalePrice: 65, 
+        sizes: ["38", "39", "40","41","42","43"], 
+        image: "https://i.ibb.co/tptpfVbp/Whats-App-Image-2026-02-15-at-17-24-55-2.jpg" 
+      },
+
+
+      
+      { 
+        name: "mizuno preto/ branco ", 
+        retailPrice: 80, 
+        wholesalePrice: 65, 
+        sizes: ["38", "39", "40","41","42","43"], 
+        image: "https://i.ibb.co/N2zHZY1x/Whats-App-Image-2026-02-15-at-17-24-55-1.jpg" 
+      },
+
+      { 
+        name: "adidas plataforma preto/branco ", 
+        retailPrice: 100, 
+        wholesalePrice: 80, 
+        sizes: ["38", "39", "40","41","42","43"], 
+        image: "https://i.ibb.co/hRr9h8f9/Whats-App-Image-2026-02-15-at-17-24-55.jpg" 
+      },
+
+      { 
+        name: "adidas plataforma branco/preto  ", 
+        retailPrice: 100, 
+        wholesalePrice: 80, 
+        sizes: ["34", "35", "36","37","38","39"], 
+        image: "https://i.ibb.co/PZyzyBNZ/Whats-App-Image-2026-02-15-at-17-24-56-1.jpg" 
+      },
+    
+      { 
+        name: "nike air force branco  ", 
+        retailPrice: 60, 
+        wholesalePrice: 45, 
+        sizes: ["34", "35", "36","37","38","39"], 
+        image: "https://i.ibb.co/qLQy3Dc8/Whats-App-Image-2026-02-15-at-17-24-56.jpg" 
+      },
+
+      { 
+        name: "nike air force preto   ", 
+        retailPrice: 60, 
+        wholesalePrice: 45, 
+        sizes: ["34", "35", "36","37","38","39"], 
+        image: "https://i.ibb.co/9k0PGqpS/Whats-App-Image-2026-02-15-at-17-24-57-3.jpg" 
+      },
+    
+      
+     
+    
+      
+     
+
+     
+
+      {
+        name: "nike marrom / branco", 
+        retailPrice: 80, 
+        wholesalePrice: 65,
+        sizes: ["34", "35", "36","37","38","39"],
+        image: "https://i.ibb.co/HDB4Wqks/Whats-App-Image-2026-02-15-at-17-24-57-2.jpg" 
+      },
+      { 
+        name: "nike preto / branco", 
+        retailPrice: 80, 
+        wholesalePrice: 65,
+        sizes: ["34", "35", "36","37","38","39"],
+        image: "https://i.ibb.co/fGZ1JBMT/Whats-App-Image-2026-02-15-at-17-24-57-1.jpg" 
+      },
+
+      { 
+        name: "nike cinza / branco", 
+        retailPrice: 80, 
+        wholesalePrice: 65,
+        sizes: ["34", "35", "36","37","38","39"],
+        image: "https://i.ibb.co/4gpPGnQW/Whats-App-Image-2026-02-15-at-17-24-57.jpg" 
+      },
+
+      { 
+        name: "nike azul bb / branco", 
+        retailPrice: 80, 
+        wholesalePrice: 65,
+        sizes: ["34", "35", "36","37","38","39"],
+        image: "https://i.ibb.co/qM7ZjJg0/Whats-App-Image-2026-02-15-at-17-24-58-4.jpg" 
+      },
+
+      { 
+        name: "nike air force rose / cinza ", 
+        retailPrice: 80, 
+        wholesalePrice: 65,
+        sizes: ["34", "35", "36","37","38","39"],
+        image: "https://i.ibb.co/8LLPyXLV/Whats-App-Image-2026-02-15-at-17-24-59-1.jpg" 
+      },
+
+      { 
+        name: "nike air force ", 
+        retailPrice: 60, 
+        wholesalePrice: 45,
+        sizes: ["34", "35", "36","37","38","39"],
+        image: "https://i.ibb.co/VpHCjxwY/Whats-App-Image-2026-02-15-at-17-24-59.jpg" 
+      },
+
+      { 
+        name: "nike air force medalha roxo /branco ", 
+        retailPrice: 110, 
+        wholesalePrice: 80,
+        sizes: ["34", "35", "36","37","38","39"],
+        image: "https://i.ibb.co/84sVMWbw/Whats-App-Image-2026-02-15-at-17-25-00-3.jpg" 
+      },
+
+      { 
+        name: "nike air force medalha cinza / branco  ", 
+        retailPrice: 110, 
+        wholesalePrice: 80,
+        sizes: ["34", "35", "36","37","38","39"],
+        image: "https://i.ibb.co/sd9c3MgW/Whats-App-Image-2026-02-15-at-17-25-00-2.jpg" 
+      },
+
+      { 
+        name: "nike air force medalha cinza / preto  ", 
+        retailPrice: 110, 
+        wholesalePrice: 80,
+        sizes: ["34", "35", "36","37","38","39"],
+        image: "https://i.ibb.co/Hf2rzqMh/Whats-App-Image-2026-02-15-at-17-25-00-1.jpg" 
+      },
+
+      
+      { 
+        name: "nike air force medalha rose", 
+        retailPrice: 110, 
+        wholesalePrice: 80 ,
+        sizes: ["34", "35", "36","37","38","39"],
+        image: "https://i.ibb.co/DDrrwyvS/Whats-App-Image-2026-02-15-at-17-25-00.jpg" 
+      },
+
+      { 
+        name: "nike air branco / rosa ", 
+        retailPrice: 60, 
+        wholesalePrice: 45,
+        sizes: ["34", "35", "36","37","38","39"],
+        image: "https://i.ibb.co/n8sh0XGr/Whats-App-Image-2026-02-15-at-17-25-01-3.jpg" 
+      },
+
+      { 
+        name: "nike air branco ", 
+        retailPrice: 80, 
+        wholesalePrice: 45 ,
+        sizes: ["25", "26", "27","28","29","30"],
+        image: "https://i.ibb.co/wxYTrJx/Whats-App-Image-2026-02-15-at-17-25-01-2.jpg" 
+      },
+
+
+      { 
+        name: "kenner branco / dourado ", 
+        retailPrice: 20, 
+        wholesalePrice: 25,
+        sizes: ["25", "26", "27","28","29","30"],
+        image: "https://i.ibb.co/sdSrZSr9/Whats-App-Image-2026-02-15-at-17-24-59-2.jpg" 
+      },
+
+
+
+      { 
+        name: "kenner branco ", 
+        retailPrice: 20, 
+        wholesalePrice: 25,
+        sizes: ["25", "26", "27","28","29","30"],
+        image: "https://i.ibb.co/0y8NqBHJ/Whats-App-Image-2026-02-15-at-17-24-59-3.jpg" 
+      },
+
+      { 
+        name: "kenner preto / laranja  ", 
+        retailPrice: 10, 
+        wholesalePrice: 8.5,
+        sizes: ["25", "26", "27","28","29","30"],
+        image: "https://i.ibb.co/QFCP86nQ/Whats-App-Image-2026-02-15-at-17-24-59-4.jpg" 
+      },
+
+      { 
+        name: "kenner preto", 
+        retailPrice: 10, 
+        wholesalePrice: 8.5,
+        sizes: ["25", "26", "27","28","29","30"],
+        image: "https://i.ibb.co/XrrYVWj8/Whats-App-Image-2026-02-15-at-17-24-58.jpg" 
+      },
+
+
+
+      { 
+        name: "kenner preto / laranja / branco ", 
+        retailPrice: 20, 
+        wholesalePrice: 25,
+        sizes: ["25", "26", "27","28","29","30"],
+        image: "https://i.ibb.co/LdZ05Wct/Whats-App-Image-2026-02-15-at-17-24-58-2.jpg" 
+      },
+
+
+
+      { 
+        name: "kenner preto / dourado  ", 
+        retailPrice: 20, 
+        wholesalePrice: 25,
+        sizes: ["25", "26", "27","28","29","30"],
+        image: "https://i.ibb.co/1JqXgHxP/Whats-App-Image-2026-02-15-at-17-24-58-1.jpg" 
+      },
+
+
+      
+      { 
+        name: "slide nike just do it  ", 
+        retailPrice: 20, 
+        wholesalePrice: 25,
+        sizes: ["25", "26", "27","28","29","30"],
+        image: "https://i.ibb.co/SwqLfSY2/Whats-App-Image-2026-02-15-at-17-24-54-2.jpg" 
+      },
+
+
+
+      
+      { 
+        name: "slide nike  ", 
+        retailPrice: 20, 
+        wholesalePrice: 25,
+        sizes: ["34", "35", "36","37","38","39"],
+        image: "https://i.ibb.co/pvQK9T9s/Whats-App-Image-2026-02-15-at-17-24-54-4.jpg" 
+      },
+
+
+      
+      { 
+        name: "slide nike", 
+        retailPrice: 20, 
+        wholesalePrice: 25,
+        sizes: ["34", "35", "36","37","38","39","40","41","42","43"],
+        image: "https://i.ibb.co/LzNC31d9/Whats-App-Image-2026-02-15-at-17-24-53.jpg" 
+      },
+
+
+
+
+      { 
+        name: "slide nike air preto", 
+        retailPrice: 20, 
+        wholesalePrice: 25,
+        sizes: ["34", "35", "36","37","38","39","40","41","42","43"],
+        image: "https://i.ibb.co/q3xB5d21/Whats-App-Image-2026-02-15-at-17-24-53-1.jpg" 
+      },
+
+
+
+
+
+      { 
+        name: "slide adidas preto", 
+        retailPrice: 25, 
+        wholesalePrice: 20,
+        sizes: ["34", "35", "36","37","38","39","40","41","42","43"],
+        image: "https://i.ibb.co/k2zcmBkR/Whats-App-Image-2026-02-15-at-17-24-53-3.jpg" 
+      },
+
+
+
+     
+
+
+    ];
+
+    function loadProducts() {
+      const productList = document.getElementById('productList');
+      products.forEach((product, index) => {
+        productList.innerHTML += `
+          <div class="product">
+            <img src="${product.image}" alt="${product.name}">
+            <h3>${product.name}</h3>
+            <div class="prices">
+              <span class="retail">Varejo: R$ ${product.retailPrice.toFixed(2)}</span>
+              <span class="wholesale">Atacado: R$ ${product.wholesalePrice.toFixed(2)}</span>
+            </div>
+            <div class="controls">
+              <label for="size${index}">Tamanho:</label>
+              <select id="size${index}">
+                ${product.sizes.map(size => `<option value="${size}">${size}</option>`).join('')}
+              </select>
+              <label for="quantity${index}">Quantidade:</label>
+              <input type="number" id="quantity${index}" value="1" min="1">
+            </div>
+            <button onclick="addToCart(${index})">Adicionar ao Carrinho</button>
+          </div>
+        `;
+      });
+    }
+
+    function addToCart(index) {
+      const product = products[index];
+      const size = document.getElementById(`size${index}`).value;
+      const quantity = parseInt(document.getElementById(`quantity${index}`).value);
+      
+      // Verifica se o produto com o mesmo tamanho já existe no carrinho
+      const existingProduct = cart.find(item => item.name === product.name && item.size === size);
+      
+      if (existingProduct) {
+        existingProduct.quantity += quantity;
+      } else {
+        cart.push({ ...product, size, quantity });
+      }
+      renderCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function updateQuantity(index, newQuantity) {
+      cart[index].quantity = parseInt(newQuantity);
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartItemsDiv = document.getElementById('cart-items');
+      cartItemsDiv.innerHTML = '';
+      let total = 0;
+      
+      // Calcula a quantidade total de itens no carrinho
+      const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+      
+      // Se o total for menor que 10, força o uso do preço de varejo
+      if(totalQuantity < 10) {
+        useWholesale = false;
+      }
+      
+      cart.forEach((item, index) => {
+        // Define o preço de acordo com a escolha do usuário
+        let price = useWholesale ? item.wholesalePrice : item.retailPrice;
+        total += price * item.quantity;
+        
+        cartItemsDiv.innerHTML += `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}">
+            <div>
+              <span>${item.name} (${item.size})</span><br>
+              <input type="number" value="${item.quantity}" min="1" onchange="updateQuantity(${index}, this.value)">
+            </div>
+            <div>
+              <span>R$ ${(price * item.quantity).toFixed(2)}</span><br>
+              <button onclick="removeFromCart(${index})">Remover</button>
+            </div>
+          </div>
+        `;
+      });
+      
+      document.getElementById('total-price').textContent = `R$ ${total.toFixed(2)}`;
+
+      // Se atingir o limite de 10 itens, mostra a opção de alternar para preço de atacado
+      const pricingToggleDiv = document.getElementById('pricing-toggle');
+      if(totalQuantity >= 10) {
+        pricingToggleDiv.innerHTML = `
+          <p>Total de peças: ${totalQuantity}</p>
+          ${!useWholesale 
+            ? `<button onclick="setWholesale(true)">Aplicar preço de atacado</button>` 
+            : `<button onclick="setWholesale(false)">Manter preço de varejo</button>`}
+        `;
+      } else {
+        pricingToggleDiv.innerHTML = '';
+      }
+    }
+
+    function setWholesale(value) {
+      useWholesale = value;
+      renderCart();
+    }
+
+    function toggleCart() {
+      document.getElementById('cartMenu').classList.toggle('open');
+    }
+
+    // Função atualizada para enviar uma mensagem detalhada para o WhatsApp
+    function finalizePurchase() {
+      let pricingType = useWholesale ? 'Atacado' : 'Varejo';
+      let message = `Pedido (${pricingType}):\n\n`;
+      cart.forEach(item => {
+        let price = useWholesale ? item.wholesalePrice : item.retailPrice;
+        let subtotal = price * item.quantity;
+        message += `${item.name} (${item.size})\n`;
+        message += `Quantidade: ${item.quantity} x R$ ${price.toFixed(2)} = R$ ${subtotal.toFixed(2)}\n\n`;
+      });
+      let total = cart.reduce((sum, item) => sum + ((useWholesale ? item.wholesalePrice : item.retailPrice) * item.quantity), 0);
+      message += `Total: R$ ${total.toFixed(2)}`;
+      
+      const url = `https://wa.me/5511983806079?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+
+    loadProducts();
+  </script>
+</body>
+</html>
